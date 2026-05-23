@@ -1,0 +1,10 @@
+apiVersion: 1
+
+providers:
+  - name: RAG Dashboards
+    folder: RAG
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /etc/grafana/provisioning/dashboards

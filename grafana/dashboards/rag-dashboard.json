@@ -1,0 +1,105 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "QPS",
+      "targets": [{ "expr": "sum(rate(rag_request_total[1m]))", "legendFormat": "QPS" }],
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Latency P50/P95/P99",
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(rag_request_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P50" },
+        { "expr": "histogram_quantile(0.95, sum(rate(rag_request_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P95" },
+        { "expr": "histogram_quantile(0.99, sum(rate(rag_request_latency_seconds_bucket[5m])) by (le))", "legendFormat": "P99" }
+      ],
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Error Rate",
+      "targets": [{ "expr": "sum(rate(rag_request_total{status=~\"4..|5..\"}[5m]))", "legendFormat": "errors" }],
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Cache Hit Rate",
+      "targets": [{ "expr": "sum(rate(rag_cache_hit_total[5m])) / (sum(rate(rag_cache_hit_total[5m])) + sum(rate(rag_cache_miss_total[5m])))", "legendFormat": "hit rate" }],
+      "gridPos": { "x": 0, "y": 6, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Token Usage",
+      "targets": [{ "expr": "sum(rate(rag_token_usage_total[5m])) by (model,type)", "legendFormat": "{{model}} {{type}}" }],
+      "gridPos": { "x": 8, "y": 6, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Cost Yuan",
+      "targets": [{ "expr": "sum(rate(rag_cost_total_yuan[5m])) by (model)", "legendFormat": "{{model}}" }],
+      "gridPos": { "x": 16, "y": 6, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Active Requests",
+      "targets": [{ "expr": "sum(rag_active_requests) by (endpoint)", "legendFormat": "{{endpoint}}" }],
+      "gridPos": { "x": 0, "y": 12, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Retrieval Result Count",
+      "targets": [{ "expr": "sum(rate(rag_retrieval_results_count_sum[5m])) by (strategy)", "legendFormat": "{{strategy}}" }],
+      "gridPos": { "x": 8, "y": 12, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Rerank Score",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(rag_rerank_score_bucket[5m])) by (le))", "legendFormat": "P95" }],
+      "gridPos": { "x": 16, "y": 12, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Agent Node Latency P95",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(rag_agent_node_latency_seconds_bucket[5m])) by (le,node))", "legendFormat": "{{node}}" }],
+      "gridPos": { "x": 0, "y": 18, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "MCP Tool Calls",
+      "targets": [{ "expr": "sum(rate(rag_mcp_tool_call_total[5m])) by (tool,status)", "legendFormat": "{{tool}} {{status}}" }],
+      "gridPos": { "x": 8, "y": 18, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "MCP Tool Latency P95",
+      "targets": [{ "expr": "histogram_quantile(0.95, sum(rate(rag_mcp_tool_latency_seconds_bucket[5m])) by (le,tool))", "legendFormat": "{{tool}}" }],
+      "gridPos": { "x": 16, "y": 18, "w": 8, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "Query Rewrite / Low Relevance",
+      "targets": [
+        { "expr": "sum(rate(rag_query_rewrite_total[5m])) by (strategy)", "legendFormat": "rewrite {{strategy}}" },
+        { "expr": "sum(rate(rag_low_relevance_total[5m]))", "legendFormat": "low relevance" }
+      ],
+      "gridPos": { "x": 0, "y": 24, "w": 12, "h": 6 }
+    },
+    {
+      "type": "timeseries",
+      "title": "LangGraph Path",
+      "targets": [{ "expr": "sum(rate(rag_langgraph_path_total[5m])) by (path)", "legendFormat": "{{path}}" }],
+      "gridPos": { "x": 12, "y": 24, "w": 12, "h": 6 }
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["rag", "agent"],
+  "templating": { "list": [] },
+  "time": { "from": "now-15m", "to": "now" },
+  "title": "RAG System Metrics",
+  "uid": "rag-system-metrics",
+  "version": 1
+}

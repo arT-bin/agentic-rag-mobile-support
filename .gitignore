@@ -1,0 +1,32 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.log
+logs/
+frontend/node_modules/
+frontend/dist/
+_resume_work/
+
+# Personal resume/reference files kept outside the project repository.
+old_cv.doc
+old_cv_binary_extract.txt
+template_cv_cn.pdf
+template_liuzhanshuo.pdf
+RESUME_*
+*.docx
+
+# Personal paper-reading workspace, unrelated to this application.
+docs/papers/
+
+# Local development notes and generated verification materials.
+README_OLD.md
+PLAN*.md
+Problem.md
+PROJECT_COMPLETION_SUMMARY.md
+PROMPT*.md
+codex_prompt.md
+VERIFY*.md
+QUICK_VERIFY.ps1

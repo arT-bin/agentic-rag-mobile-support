@@ -1,0 +1,5 @@
+{"messages":[{"role":"user","content":"手机发热怎么办"}],"label":{"intent":"故障诊断","sub_intent":"电池与发热"}}
+{"messages":[{"role":"user","content":"充电变慢了快充图标也没有"}],"label":{"intent":"故障诊断","sub_intent":"充电故障"}}
+{"messages":[{"role":"user","content":"附近有没有荣耀服务中心"}],"label":{"intent":"工具调用","sub_intent":"服务中心查询"}}
+{"messages":[{"role":"user","content":"帮我创建一个维修工单"}],"label":{"intent":"工具调用","sub_intent":"工单创建"}}
+{"messages":[{"role":"user","content":"保修要带发票吗"}],"label":{"intent":"政策咨询","sub_intent":"保修政策"}}

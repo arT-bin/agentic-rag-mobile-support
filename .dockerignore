@@ -1,0 +1,17 @@
+.env
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+*.log
+frontend/node_modules
+frontend/dist
+_resume_work
+logs
+docs/papers
+old_cv.doc
+old_cv_binary_extract.txt
+template_cv_cn.pdf
+template_liuzhanshuo.pdf
+RESUME_*
+*.docx
